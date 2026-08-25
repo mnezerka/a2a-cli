@@ -164,7 +164,11 @@ func main() {
 
 	card, err := agentcard.DefaultResolver.Resolve(ctx, *cardURL)
 	if err != nil {
-		log.Fatalf("Failed to resolve agent card: %v", err)
+		log.Printf("Agent card not found at well-known path, trying raw URL: %v", err)
+		card, err = agentcard.DefaultResolver.Resolve(ctx, *cardURL, agentcard.WithPath(""))
+		if err != nil {
+			log.Fatalf("Failed to resolve agent card: %v", err)
+		}
 	}
 
 	printCard(card)
