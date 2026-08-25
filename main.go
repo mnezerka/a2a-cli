@@ -33,6 +33,8 @@ func color(c, s string) string {
 	return c + s + colorReset
 }
 
+var version = "dev"
+
 var cardURL = flag.String("card-url", "http://127.0.0.1:9000", "Base URL of AgentCard server.")
 
 func printCard(card *a2a.AgentCard) {
@@ -152,6 +154,11 @@ func printEvent(event a2a.Event) {
 }
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "version" {
+		fmt.Println(version)
+		return
+	}
+
 	flag.Parse()
 	ctx := context.Background()
 
